@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คุ๊กกี้น้องมายด์ | คุกกี้โฮมเมด อบสดใหม่ทุกวัน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FFF6EA;
+    --cream-2: #FBEAD5;
+    --tan: #EFC99A;
+    --tan-dark: #DDA35C;
+    --brown: #A15C24;
+    --brown-dark: #57310F;
+    --brown-light: #C9852E;
+    --accent-gold: #F3CE8C;
+    --white: #FFFFFF;
+    --shadow: 0 10px 25px rgba(161, 92, 36, 0.2);
+    --radius: 24px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    font-family: 'Kanit', sans-serif;
+    background: var(--cream);
+    color: var(--brown-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  .container{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  h1, h2, h3 { font-family: 'Mali', cursive; font-weight: 700; }
+
+  a { text-decoration: none; color: inherit; }
+
+  .btn{
+    display: inline-block;
+    padding: 16px 40px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary{
+    background: var(--brown);
+    color: var(--white);
+    box-shadow: 0 8px 20px rgba(140,91,62,0.35);
+  }
+  .btn-primary:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(140,91,62,0.45);
+  }
+  .btn-outline{
+    background: transparent;
+    color: var(--brown);
+    border: 2px solid var(--brown);
+  }
+  .btn-outline:hover{
+    background: var(--brown);
+    color: var(--white);
+  }
+
+  /* NAV */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,248,240,0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(140,91,62,0.1);
+  }
+  .nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .logo{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--brown-dark);
+  }
+  .logo span.emoji{ font-size: 1.8rem; }
+  .nav-links{
+    display: flex;
+    gap: 28px;
+    font-weight: 500;
+  }
+  .nav-links a:hover{ color: var(--brown); }
+  .nav-cta{ display:none; }
+  @media (min-width: 700px){
+    .nav-cta{ display: inline-block; }
+  }
+  .nav-links{ display: none; }
+  @media (min-width: 700px){
+    .nav-links{ display: flex; }
+  }
+
+  /* HERO */
+  .hero{
+    padding: 60px 0 40px;
+    background: radial-gradient(circle at 80% 20%, var(--accent-gold) 0%, transparent 45%),
+                radial-gradient(circle at 10% 80%, var(--tan) 0%, transparent 40%),
+                var(--cream);
+  }
+  .hero-wrap{
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 32px;
+  }
+  @media (min-width: 850px){
+    .hero-wrap{
+      flex-direction: row;
+      justify-content: space-between;
+    }
+    .hero-text{ flex: 1; }
+    .hero-img{ flex: 1.25; }
+  }
+  .badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--white);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--brown);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .hero-text h1{
+    font-size: 2.4rem;
+    color: var(--brown-dark);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .hero-text .highlight{ color: var(--brown); }
+  .hero-text p{
+    font-size: 1.1rem;
+    color: #7A5B45;
+    margin-bottom: 28px;
+    max-width: 480px;
+  }
+  @media (min-width: 850px){
+    .hero-text h1{ font-size: 3.2rem; }
+  }
+  .hero-btns{ display: flex; gap: 16px; flex-wrap: wrap; }
+  .trust-row{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 0.92rem;
+    color: #7A5B45;
+    flex-wrap: wrap;
+  }
+  .trust-stars{ color: #E8A33D; letter-spacing: 1px; font-size: 1rem; }
+  .trust-row strong{ color: var(--brown-dark); }
+  .hero-img-frame{
+    position: relative;
+    border-radius: 36px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(161, 92, 36, 0.3);
+    border: 10px solid var(--white);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .hero-img-frame img{ width: 100%; height: 400px; object-fit: cover; }
+  @media (min-width: 850px){
+    .hero-img-frame{ max-width: 560px; }
+    .hero-img-frame img{ height: 460px; }
+  }
+  @media (min-width: 1100px){
+    .hero-img-frame{ max-width: 620px; }
+    .hero-img-frame img{ height: 500px; }
+  }
+  .float-card{
+    position: absolute;
+    background: var(--white);
+    padding: 12px 18px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .float-card.top{ top: -18px; left: -18px; }
+  .float-card.bottom{ bottom: -18px; right: -18px; }
+
+  /* SECTION HEAD */
+  .section{ padding: 70px 0; }
+  .section-head{ text-align: center; margin-bottom: 48px; }
+  .section-head .eyebrow{
+    color: var(--brown-light);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+  .section-head h2{
+    font-size: 2rem;
+    color: var(--brown-dark);
+    margin-top: 8px;
+  }
+  .section-head p{ color: #8A6B54; margin-top: 10px; max-width: 520px; margin-left:auto; margin-right:auto; }
+
+  /* FEATURES */
+  .features{ background: var(--cream-2); }
+  .feature-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 700px){
+    .feature-grid{ grid-template-columns: repeat(3, 1fr); }
+  }
+  .feature-card{
+    background: var(--white);
+    padding: 32px 24px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease;
+  }
+  .feature-card:hover{ transform: translateY(-6px); }
+  .feature-icon{
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--tan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 18px;
+  }
+  .feature-card h3{ font-size: 1.2rem; margin-bottom: 8px; color: var(--brown-dark); }
+  .feature-card p{ color: #8A6B54; font-size: 0.95rem; }
+
+  /* REVIEWS */
+  .review-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 750px){
+    .review-grid{ grid-template-columns: repeat(3, 1fr); }
+  }
+  .review-card{
+    background: var(--white);
+    padding: 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .stars{ color: #E8A33D; margin-bottom: 12px; font-size: 1.1rem; letter-spacing: 2px; }
+  .review-card p.quote{
+    color: #6E5040;
+    font-style: normal;
+    margin-bottom: 20px;
+    font-size: 0.98rem;
+  }
+  .reviewer{ display: flex; align-items: center; gap: 12px; }
+  .avatar{
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--tan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .reviewer-name{ font-weight: 600; color: var(--brown-dark); font-size: 0.95rem; }
+  .reviewer-role{ font-size: 0.82rem; color: #A08268; }
+
+  /* PRICING */
+  .pricing{ background: var(--cream-2); }
+  .price-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 750px){
+    .price-grid{ grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+  }
+  .price-card{
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid transparent;
+  }
+  .price-card.popular{
+    border-color: var(--brown);
+    transform: scale(1.03);
+    position: relative;
+  }
+  .price-card.popular::before{
+    content: "ยอดนิยม";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--brown);
+    color: var(--white);
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .price-card h3{ font-size: 1.3rem; color: var(--brown-dark); margin-bottom: 6px; }
+  .price-card .desc{ color: #A08268; font-size: 0.88rem; margin-bottom: 20px; }
+  .price-card .amount{ font-size: 2.4rem; font-weight: 700; color: var(--brown); font-family: 'Mali', cursive; }
+  .price-card .amount span{ font-size: 1rem; font-weight: 400; color: #A08268; }
+  .price-card ul{
+    list-style: none;
+    margin: 24px 0;
+    text-align: left;
+    flex-grow: 1;
+  }
+  .price-card ul li{
+    padding: 8px 0;
+    color: #6E5040;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .price-card ul li::before{ content: "🍪"; font-size: 0.9rem; }
+
+  /* CTA STRIP */
+  .cta-strip{
+    background: linear-gradient(135deg, var(--brown) 0%, var(--brown-light) 100%);
+    color: var(--white);
+    text-align: center;
+    padding: 60px 24px;
+    border-radius: 32px;
+    margin: 0 24px 70px;
+    max-width: 1052px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-strip h2{ font-size: 1.8rem; margin-bottom: 12px; }
+  .cta-strip p{ margin-bottom: 28px; opacity: 0.9; }
+  .cta-strip .btn-primary{ background: var(--white); color: var(--brown); box-shadow: none; }
+  .cta-strip .btn-primary:hover{ background: var(--cream); }
+
+  /* FOOTER */
+  footer{
+    background: var(--brown-dark);
+    color: var(--tan);
+    padding: 56px 0 24px;
+  }
+  .footer-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 36px;
+  }
+  @media (min-width: 700px){
+    .footer-grid{ grid-template-columns: 1.4fr 1fr 1fr; }
+  }
+  .footer-logo{
+    font-family: 'Mali', cursive;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .footer-grid p{ color: #D8BBA0; font-size: 0.9rem; max-width: 320px; }
+  .footer-col h4{ color: var(--white); margin-bottom: 16px; font-size: 1rem; font-family:'Kanit',sans-serif; font-weight:600; }
+  .footer-col ul{ list-style: none; }
+  .footer-col ul li{ margin-bottom: 10px; font-size: 0.92rem; color: #D8BBA0; display:flex; align-items:center; gap:8px; }
+  .footer-col ul li a:hover{ color: var(--white); }
+  .footer-bottom{
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #B99A80;
+  }
+
+  .float-line{
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #06C755;
+    color: white;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    z-index: 200;
+    transition: transform 0.2s ease;
+  }
+  .float-line:hover{ transform: scale(1.08); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo"><span class="emoji">🍪</span> คุ๊กกี้น้องมายด์</div>
+    <div class="nav-links">
+      <a href="#features">จุดเด่น</a>
+      <a href="#reviews">รีวิว</a>
+      <a href="#pricing">ราคา</a>
+      <a href="#contact">ติดต่อ</a>
+    </div>
+    <a href="#pricing" class="btn btn-primary nav-cta" style="padding:10px 26px; font-size:0.95rem;">สั่งเลย</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container hero-wrap">
+    <div class="hero-text">
+      <div class="badge">🎁 สั่งวันนี้ รับส่วนลด 10%</div>
+      <h1>คุกกี้โฮมเมด อบสดใหม่<span class="highlight">ทุกเช้า</span><br>ส่งตรงถึงมือคุณ</h1>
+      <p>ทำจากเนยแท้ 100% ไม่ใส่สารกันเสีย ปลอดภัยทุกชิ้น กรอบนอกนุ่มใน หอมกรุ่นเนยแท้ในทุกคำ พร้อมบริการส่งฟรีในกรุงเทพฯ</p>
+      <div class="hero-btns">
+        <a href="#pricing" class="btn btn-primary">🛒 สั่งเลย รับส่วนลด 10%</a>
+        <a href="#reviews" class="btn btn-outline">ดูรีวิวลูกค้า</a>
+      </div>
+      <div class="trust-row">
+        <span class="trust-stars">★★★★★</span>
+        <span>ลูกค้ากว่า <strong>500 คน</strong> ยืนยันความอร่อย</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="hero-img-frame">
+        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80" alt="คุกกี้โฮมเมดคุ๊กกี้น้องมายด์">
+        <div class="float-card top">😋 อร่อยที่สุด!</div>
+        <div class="float-card bottom">🚚 ส่งฟรีในกรุงเทพฯ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section features" id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">ทำไมต้องเรา</div>
+      <h2>จุดเด่นของคุ๊กกี้น้องมายด์</h2>
+      <p>ทุกชิ้นทำด้วยความตั้งใจ เลือกใช้วัตถุดิบคุณภาพ เพื่อรสชาติที่คุณสัมผัสได้</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3>อบสดใหม่ทุกวัน</h3>
+        <p>คุกกี้ทุกกล่องอบใหม่ในวันที่สั่ง ไม่มีค้างสต็อก การันตีความสดและกรอบอร่อย</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧈</div>
+        <h3>เนยแท้ 100%</h3>
+        <p>ไม่ใช้เนยเทียม ไม่ผสมมาการีน หอมมันแบบธรรมชาติ อร่อยเข้มข้นทุกคำ</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <h3>ส่งฟรีในกรุงเทพฯ</h3>
+        <p>สั่งครบตามเงื่อนไข จัดส่งฟรีทั่วกรุงเทพฯ ถึงมือแบบสดใหม่ ไม่มีบุบ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">เสียงจากลูกค้า</div>
+      <h2>รีวิวจากลูกค้าจริง</h2>
+      <p>ความประทับใจจากลูกค้าที่ได้ลองชิมคุ๊กกี้น้องมายด์</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"กรอบนอกนุ่มใน หอมเนยมากค่ะ สั่งครั้งแรกแล้วติดใจ ตอนนี้สั่งประจำทุกเดือนเลย"</p>
+        <div class="reviewer">
+          <div class="avatar">🧕</div>
+          <div>
+            <div class="reviewer-name">คุณพิมพ์ชนก</div>
+            <div class="reviewer-role">ลูกค้าประจำ</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"สั่งไปฝากลูกค้าที่ออฟฟิศ ทุกคนชมว่าอร่อยมาก แพ็กเกจก็สวย ส่งไวมากด้วยครับ"</p>
+        <div class="reviewer">
+          <div class="avatar">👨‍💼</div>
+          <div>
+            <div class="reviewer-name">คุณธนวัฒน์</div>
+            <div class="reviewer-role">สั่งเป็นของฝาก</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"เป็นคุกกี้ที่หอมเนยจริง ไม่หวานเลี่ยน ลูกๆ ที่บ้านชอบมากค่ะ จะสั่งอีกแน่นอน"</p>
+        <div class="reviewer">
+          <div class="avatar">👩‍👧</div>
+          <div>
+            <div class="reviewer-name">คุณศิริพร</div>
+            <div class="reviewer-role">คุณแม่ลูกสอง</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">แพ็กเกจ</div>
+      <h2>เลือกกล่องที่ใช่สำหรับคุณ</h2>
+      <p>ราคาคุ้มค่า คุณภาพเต็มกล่อง เลือกได้ตามโอกาสและจำนวนที่ต้องการ</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>🍪 กล่องมินิ</h3>
+        <div class="desc">เหมาะสำหรับลองชิม</div>
+        <div class="amount">฿129<span> / กล่อง</span></div>
+        <ul>
+          <li>6 ชิ้น / กล่อง</li>
+          <li>คละรสได้ 2 รส</li>
+          <li>บรรจุภัณฑ์สวยงาม</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">สั่งกล่องนี้</a>
+      </div>
+      <div class="price-card popular">
+        <h3>🍪 กล่องสุดคุ้ม</h3>
+        <div class="desc">ยอดนิยมที่สุด</div>
+        <div class="amount">฿239<span> / กล่อง</span></div>
+        <ul>
+          <li>12 ชิ้น / กล่อง</li>
+          <li>คละรสได้ 3 รส</li>
+          <li>ส่งฟรีในกรุงเทพฯ</li>
+          <li>บรรจุภัณฑ์พรีเมียม</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">สั่งกล่องนี้</a>
+      </div>
+      <div class="price-card">
+        <h3>🍪 กล่องของฝาก</h3>
+        <div class="desc">เหมาะสำหรับแจกจ่าย/ของฝาก</div>
+        <div class="amount">฿449<span> / กล่อง</span></div>
+        <ul>
+          <li>24 ชิ้น / กล่อง</li>
+          <li>คละรสได้ทุกรส</li>
+          <li>ส่งฟรีในกรุงเทพฯ</li>
+          <li>ริบบิ้น + การ์ดข้อความฟรี</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">สั่งกล่องนี้</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <h2>พร้อมส่งความอร่อยถึงคุณแล้ว! 🍪</h2>
+  <p>สั่งวันนี้ อบสดใหม่ ส่งตรงถึงมือ หอมกรุ่นเนยแท้ 100%</p>
+  <a href="#contact" class="btn btn-primary">🛒 สั่งเลย</a>
+</div>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">🍪 คุ๊กกี้น้องมายด์</div>
+        <p>คุกกี้โฮมเมดอบสดใหม่ทุกวัน ทำด้วยเนยแท้ 100% ส่งตรงถึงมือคุณด้วยความใส่ใจในทุกขั้นตอน</p>
+      </div>
+      <div class="footer-col">
+        <h4>เมนู</h4>
+        <ul>
+          <li><a href="#features">จุดเด่นสินค้า</a></li>
+          <li><a href="#reviews">รีวิวลูกค้า</a></li>
+          <li><a href="#pricing">ราคา/แพ็กเกจ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ช่องทางติดต่อ</h4>
+        <ul>
+          <li>💬 LINE: @cookienongmind</li>
+          <li>📞 โทร: 08X-XXX-XXXX</li>
+          <li>📍 จัดส่งฟรีในกรุงเทพฯ</li>
+          <li>🕒 เปิดรับออเดอร์ทุกวัน 09:00–20:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 คุ๊กกี้น้องมายด์ | อบด้วยใจ ส่งตรงถึงคุณ
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="float-line" title="แชทผ่าน LINE">💬</a>
+
+</body>
+</html>
